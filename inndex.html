@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO</title>
+    <style>
+        .inp{
+            background-color: blanchedalmond;
+            color: rgb(86, 86, 80);
+            padding: 5px;
+            border: 2px dashed rgb(65, 50, 50);
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .Ntbtn{
+            padding: 5px; 
+            border-radius: 6px;
+            color: rgb(255, 255, 255);
+            background-color: rgb(244, 165, 104);
+        }
+        .Tbtn{
+            padding: 5px; 
+            color: rgb(255, 255, 255);
+            border-radius: 6px;
+            background-color: rgb(138, 206, 66);
+        }
+        .child{
+            margin: 10px;
+        }
+        .notdone{
+            background-color: rgb(249, 44, 2);
+            color: rgb(255, 255, 255);
+            padding: 10px;
+            border: 8px dashed rgb(255, 255, 255);
+            border-radius: 5px;
+            margin: 5px;
+            
+        }
+        .done{
+            background-color: rgb(84, 249, 2);
+            color: rgb(173, 159, 159);
+            padding: 10px;
+            border: 12px dashed rgb(255, 255, 255);
+            border-radius: 5px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let globalcnt=0
+
+        function markDone(id){
+            document.getElementById(id).children[2].innerHTML = "Completed"
+            document.getElementById(id).setAttribute("class","done")
+            document.getElementById(id).children[2].setAttribute("class","Tbtn")
+        }
+
+        function creatDiv(title,dec,id){
+            const boundary=document.createElement("span")
+            const cld1 = document.createElement("span")
+            cld1.innerHTML=title
+            const cld2 = document.createElement("span")
+            cld2.innerHTML=dec
+            const cld3 = document.createElement("button")
+            cld3.innerHTML="Mark Done"
+            cld3.setAttribute("onclick" , `markDone(${id})`)
+
+            boundary.appendChild(cld1)
+            boundary.appendChild(cld2)
+            boundary.appendChild(cld3)
+
+            cld1.setAttribute("class" , "child")
+            cld2.setAttribute("class" , "child")
+            cld3.setAttribute("class" , "Ntbtn")
+            
+            boundary.setAttribute("class" , "notdone")
+            boundary.setAttribute("id" , id)
+
+            return boundary;
+        }
+
+        function getTask(){
+            const title=document.getElementById("title").value
+            const des = document.getElementById("desc").value
+            // const parent= document.getElementById("container")
+            const wrapper = document.createElement("div")
+            wrapper.style.marginBottom = "50px";
+            wrapper.appendChild(creatDiv(title,des,globalcnt))
+            document.getElementById("container").appendChild(wrapper)
+            globalcnt++;
+            
+        }
+    </script>
+    <input id="title" class="inp" type="text" placeholder="Enter Task...">
+    <br>
+    <input id="desc" class="inp" type="text" placeholder="Enter Description...">
+    <br> <br>
+    <input onclick="getTask()" class="Ntbtn" type="button" value="Add Task" style="margin-left: 40px; margin-bottom: 30px;">
+
+    <div id="container"></div>
+</body>
+</html>
